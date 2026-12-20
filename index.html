@@ -239,14 +239,11 @@ body{
 .mic:active{transform:scale(.94);}
 #voiceScrim{z-index:40;}
 #voiceSheet{z-index:41;}
-#voiceBody{padding:6px 14px 16px;overflow-y:auto;max-height:78vh;}
-.vc-card{padding:1.6px;border-radius:22px;background:linear-gradient(100deg,#C96442,#4F8DF7,#B07BE8);
-  box-shadow:0 0 22px rgba(201,100,66,.22),-4px 4px 28px rgba(79,141,247,.16);transition:opacity .2s,box-shadow .3s;}
-.vc-card.paused{opacity:.8;box-shadow:0 0 10px rgba(201,100,66,.1);}
-.vc-card.listening{animation:vcGlow 2.2s ease-in-out infinite;}
-@keyframes vcGlow{0%,100%{box-shadow:0 0 18px rgba(201,100,66,.2),-4px 4px 26px rgba(79,141,247,.14);}50%{box-shadow:0 0 28px rgba(201,100,66,.34),-4px 4px 34px rgba(79,141,247,.26);}}
-@media (prefers-reduced-motion:reduce){.vc-card.listening{animation:none;}}
-.vc-in{background:var(--card);border-radius:20.4px;padding:10px 10px 12px 14px;}
+#voiceBody{padding:10px 14px 16px;}
+.vc-card{position:relative;border-radius:20px;margin-top:4px;}
+.vc-fill{position:absolute;inset:0;border-radius:20px;background:var(--card);border:1px solid var(--line);}
+.vc-card canvas{position:absolute;pointer-events:none;}
+.vc-in{position:relative;z-index:1;padding:10px 10px 12px 14px;}
 .vc-head{display:flex;align-items:center;gap:8px;min-height:40px;}
 .vc-dot{width:8px;height:8px;border-radius:50%;background:#e5484d;flex-shrink:0;}
 .vc-card.paused .vc-dot,.vc-card:not(.listening) .vc-dot{background:var(--ink-3);}
@@ -258,16 +255,22 @@ body{
 .vc-ctl.acc{color:var(--accent);}
 .vc-ctl.ok{background:var(--accent);color:#fff;}
 .vc-ctl:active{transform:scale(.93);}
-.vc-text{margin:2px 4px 0 0;font-size:16px;font-weight:600;line-height:1.3;color:var(--ink);min-height:22px;overflow-wrap:anywhere;}
-.vc-text.vc-empty{color:var(--ink-3);}
-.vc-text .draft{color:var(--ink-3);}
+.vc-text{margin:2px 4px 0 0;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);min-height:22px;overflow-wrap:anywhere;}
+.vc-hint{color:var(--ink-3);font-size:16px;font-weight:600;line-height:1.35;min-height:22px;margin:2px 4px 0 0;}
+.vc-text[hidden],.vc-hint[hidden]{display:none;}
+.vc-text .w{display:inline-block;white-space:nowrap;transition:opacity .3s ease;}
+.vc-text .w.draft{opacity:.5;}
+.vc-text .c{display:inline-block;animation:vcPop .32s cubic-bezier(.34,1.56,.64,1) var(--d,0ms) both,vcCol .75s cubic-bezier(.65,0,.35,1) 0ms both;}
+@keyframes vcPop{from{transform:scale(.6);opacity:0}to{transform:scale(1);opacity:1}}
+@keyframes vcCol{from{color:var(--accent)}to{color:var(--ink)}}
+@media (prefers-reduced-motion:reduce){.vc-text .c{animation:none;}}
 .vc-bars{display:inline-flex;align-items:flex-end;gap:2px;margin-left:6px;height:16px;vertical-align:middle;}
 .vc-bars i{display:block;width:3px;border-radius:2px;background:var(--accent);animation:vcBar 1s ease-in-out infinite;}
 .vc-bars i:nth-child(1){height:6px;}.vc-bars i:nth-child(2){height:12px;animation-delay:.15s;}.vc-bars i:nth-child(3){height:8px;animation-delay:.3s;}
 @keyframes vcBar{0%,100%{transform:scaleY(.55);}50%{transform:scaleY(1);}}
 @media (prefers-reduced-motion:reduce){.vc-bars i{animation:none;}}
 .vc-msg{margin:10px 2px 0;font-size:12.5px;color:#d64545;line-height:1.4;}
-.vc-rows{margin-top:10px;display:flex;flex-direction:column;gap:8px;}
+.vc-rows{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;}
 .vc-line{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;}
 .vc-line.pick{border-color:var(--accent);}
 .vc-top{display:flex;align-items:center;gap:10px;}
@@ -1550,7 +1553,7 @@ textarea.tfield{resize:none;min-height:64px;}
 
 
 <script>
-var DATA = {"store":"Toko Contoh","generatedAt":"20 Des 2026, 00:16","waNumber":"","telegramUrl":"","waDirect":true,"machinePrefix":"#PSN:","mode":"customer","hours":null,"access":null,"showCategories":true,"categories":[],"topSellers":[],"announcement":null,"reorder":true,"game":true,"products":[{"id":"p1","name":"Indomie Goreng","unitId":"u1","unit":"pcs","price":3500,"units":[{"unitId":"u1","unit":"pcs","price":3500},{"unitId":"u2","unit":"dus","price":125000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p2","name":"Indomie Soto","unitId":"u3","unit":"pcs","price":3300,"units":[{"unitId":"u3","unit":"pcs","price":3300},{"unitId":"u4","unit":"dus","price":118000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p3","name":"Indomie Kari Ayam","unitId":"u5","unit":"pcs","price":3400,"units":[{"unitId":"u5","unit":"pcs","price":3400}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p4","name":"Mie Sedap Goreng","unitId":"u6","unit":"pcs","price":3200,"units":[{"unitId":"u6","unit":"pcs","price":3200},{"unitId":"u7","unit":"dus","price":115000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p5","name":"Mie Sedap Soto","unitId":"u8","unit":"pcs","price":3100,"units":[{"unitId":"u8","unit":"pcs","price":3100}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p6","name":"Supermie Ayam Bawang","unitId":"u9","unit":"pcs","price":3000,"units":[{"unitId":"u9","unit":"pcs","price":3000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p7","name":"Gula Pasir","unitId":"u10","unit":"kg","price":17000,"units":[{"unitId":"u10","unit":"kg","price":17000},{"unitId":"u11","unit":"karung","price":820000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p8","name":"Gula Merah","unitId":"u12","unit":"kg","price":22000,"units":[{"unitId":"u12","unit":"kg","price":22000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p9","name":"Minyak Goreng","unitId":"u13","unit":"pcs","price":18500,"units":[],"variants":[{"unitId":"u13","name":"Bimoli 1l","unit":"pcs","price":18500,"units":[{"unitId":"u13","unit":"pcs","price":18500}]},{"unitId":"u14","name":"Bimoli 2l","unit":"pcs","price":36000,"units":[{"unitId":"u14","unit":"pcs","price":36000}]},{"unitId":"u15","name":"Tropical 1l","unit":"pcs","price":17500,"units":[{"unitId":"u15","unit":"pcs","price":17500}]},{"unitId":"u16","name":"Sania 2l","unit":"pcs","price":35500,"units":[{"unitId":"u16","unit":"pcs","price":35500}]}],"outOfStock":false,"category":"Sembako","noOwn":true},{"id":"p10","name":"Beras Premium 5kg","unitId":"u17","unit":"pcs","price":72000,"units":[{"unitId":"u17","unit":"pcs","price":72000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p11","name":"Beras Rojolele","unitId":"u18","unit":"kg","price":14500,"units":[{"unitId":"u18","unit":"kg","price":14500}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p12","name":"Telur Ayam","unitId":"u19","unit":"kg","price":29000,"units":[{"unitId":"u19","unit":"kg","price":29000},{"unitId":"u20","unit":"butir","price":2000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p13","name":"Tepung Terigu Segitiga Biru","unitId":"u21","unit":"kg","price":13000,"units":[{"unitId":"u21","unit":"kg","price":13000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p14","name":"Garam Dapur Dolphin","unitId":"u22","unit":"pcs","price":3000,"units":[{"unitId":"u22","unit":"pcs","price":3000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p15","name":"Kecap Manis Bango","unitId":"u23","unit":"botol","price":14000,"units":[{"unitId":"u23","unit":"botol","price":14000},{"unitId":"u24","unit":"sachet","price":1000}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p16","name":"Saos Sambal ABC","unitId":"u25","unit":"botol","price":12500,"units":[{"unitId":"u25","unit":"botol","price":12500}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p17","name":"Royco Ayam","unitId":"u26","unit":"sachet","price":500,"units":[{"unitId":"u26","unit":"sachet","price":500},{"unitId":"u27","unit":"renteng","price":5000}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p18","name":"Masako Sapi","unitId":"u28","unit":"sachet","price":500,"units":[{"unitId":"u28","unit":"sachet","price":500},{"unitId":"u29","unit":"renteng","price":5000}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p19","name":"Kopi Kapal Api Special Mix","unitId":"u30","unit":"sachet","price":1500,"units":[{"unitId":"u30","unit":"sachet","price":1500},{"unitId":"u31","unit":"renteng","price":14000},{"unitId":"u32","unit":"dus","price":130000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p20","name":"Kopi Susu ABC","unitId":"u33","unit":"sachet","price":1400,"units":[{"unitId":"u33","unit":"sachet","price":1400},{"unitId":"u34","unit":"renteng","price":13000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p21","name":"Good Day Cappuccino","unitId":"u35","unit":"sachet","price":2000,"units":[{"unitId":"u35","unit":"sachet","price":2000},{"unitId":"u36","unit":"renteng","price":18000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p22","name":"Teh Botol Sosro","unitId":"u37","unit":"botol","price":5000,"units":[{"unitId":"u37","unit":"botol","price":5000},{"unitId":"u38","unit":"dus","price":100000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p23","name":"Teh Pucuk Harum","unitId":"u39","unit":"botol","price":4000,"units":[{"unitId":"u39","unit":"botol","price":4000},{"unitId":"u40","unit":"dus","price":90000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p24","name":"Aqua 600ml","unitId":"u41","unit":"botol","price":3500,"units":[{"unitId":"u41","unit":"botol","price":3500},{"unitId":"u42","unit":"dus","price":70000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p25","name":"Aqua Galon","unitId":"u43","unit":"pcs","price":20000,"units":[{"unitId":"u43","unit":"pcs","price":20000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p26","name":"Le Minerale 600ml","unitId":"u44","unit":"botol","price":3000,"units":[{"unitId":"u44","unit":"botol","price":3000},{"unitId":"u45","unit":"dus","price":60000}],"variants":[],"outOfStock":true,"category":"Minuman"},{"id":"p27","name":"Susu UHT Ultra","unitId":"u46","unit":"pcs","price":6500,"units":[{"unitId":"u46","unit":"pcs","price":6500},{"unitId":"u47","unit":"dus","price":150000}],"variants":[{"unitId":"u48","name":"Coklat","unit":"pcs","price":6500,"units":[{"unitId":"u48","unit":"pcs","price":6500}]},{"unitId":"u49","name":"Full Cream","unit":"pcs","price":6500,"units":[{"unitId":"u49","unit":"pcs","price":6500}]}],"outOfStock":false,"category":"Susu"},{"id":"p28","name":"Susu Kental Manis Frisian Flag","unitId":"u50","unit":"kaleng","price":11000,"units":[{"unitId":"u50","unit":"kaleng","price":11000}],"variants":[],"outOfStock":false,"category":"Susu"},{"id":"p29","name":"Sabun Mandi Lifebuoy","unitId":"u51","unit":"pcs","price":4500,"units":[{"unitId":"u51","unit":"pcs","price":4500}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p30","name":"Sabun Mandi Lux","unitId":"u52","unit":"pcs","price":4800,"units":[{"unitId":"u52","unit":"pcs","price":4800}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p31","name":"Shampoo Sunsilk Sachet","unitId":"u53","unit":"sachet","price":1000,"units":[{"unitId":"u53","unit":"sachet","price":1000},{"unitId":"u54","unit":"renteng","price":10000}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p32","name":"Pasta Gigi Pepsodent","unitId":"u55","unit":"pcs","price":9000,"units":[{"unitId":"u55","unit":"pcs","price":9000}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p33","name":"Deterjen Rinso 800g","unitId":"u56","unit":"pcs","price":21000,"units":[{"unitId":"u56","unit":"pcs","price":21000}],"variants":[],"outOfStock":false,"category":"Cuci"},{"id":"p34","name":"Sabun Cuci Piring Sunlight","unitId":"u57","unit":"pcs","price":12000,"units":[{"unitId":"u57","unit":"pcs","price":12000}],"variants":[],"outOfStock":false,"category":"Cuci"},{"id":"p35","name":"Sari Gandum Coklat","unitId":"u58","unit":"pcs","price":1500,"units":[{"unitId":"u58","unit":"pcs","price":1500},{"unitId":"u59","unit":"box","price":28000}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p36","name":"Cone Snack","unitId":"u60","unit":"pcs","price":2000,"units":[{"unitId":"u60","unit":"pcs","price":2000}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p37","name":"Wafer Tango","unitId":"u61","unit":"pcs","price":2500,"units":[{"unitId":"u61","unit":"pcs","price":2500},{"unitId":"u62","unit":"pak","price":24000}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p38","name":"Chitato Sapi Panggang","unitId":"u63","unit":"pcs","price":9500,"units":[{"unitId":"u63","unit":"pcs","price":9500}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p39","name":"Oreo Original","unitId":"u64","unit":"pcs","price":7500,"units":[{"unitId":"u64","unit":"pcs","price":7500}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p40","name":"Roti Tawar Sari Roti","unitId":"u65","unit":"pcs","price":16000,"units":[{"unitId":"u65","unit":"pcs","price":16000}],"variants":[],"outOfStock":false,"category":"Roti"},{"id":"p41","name":"Tisu Paseo","unitId":"u66","unit":"pcs","price":12000,"units":[{"unitId":"u66","unit":"pcs","price":12000}],"variants":[],"outOfStock":false,"category":"Lain-lain"}],"_x":[]};
+var DATA = {"store":"Toko Contoh","generatedAt":"20 Des 2026, 11:01","waNumber":"","telegramUrl":"","waDirect":true,"machinePrefix":"#PSN:","mode":"customer","hours":null,"access":null,"showCategories":true,"categories":[],"topSellers":[],"announcement":null,"reorder":true,"game":true,"products":[{"id":"p1","name":"Indomie Goreng","unitId":"u1","unit":"pcs","price":3500,"units":[{"unitId":"u1","unit":"pcs","price":3500},{"unitId":"u2","unit":"dus","price":125000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p2","name":"Indomie Soto","unitId":"u3","unit":"pcs","price":3300,"units":[{"unitId":"u3","unit":"pcs","price":3300},{"unitId":"u4","unit":"dus","price":118000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p3","name":"Indomie Kari Ayam","unitId":"u5","unit":"pcs","price":3400,"units":[{"unitId":"u5","unit":"pcs","price":3400}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p4","name":"Mie Sedap Goreng","unitId":"u6","unit":"pcs","price":3200,"units":[{"unitId":"u6","unit":"pcs","price":3200},{"unitId":"u7","unit":"dus","price":115000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p5","name":"Mie Sedap Soto","unitId":"u8","unit":"pcs","price":3100,"units":[{"unitId":"u8","unit":"pcs","price":3100}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p6","name":"Supermie Ayam Bawang","unitId":"u9","unit":"pcs","price":3000,"units":[{"unitId":"u9","unit":"pcs","price":3000}],"variants":[],"outOfStock":false,"category":"Mie Instan"},{"id":"p7","name":"Gula Pasir","unitId":"u10","unit":"kg","price":17000,"units":[{"unitId":"u10","unit":"kg","price":17000},{"unitId":"u11","unit":"karung","price":820000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p8","name":"Gula Merah","unitId":"u12","unit":"kg","price":22000,"units":[{"unitId":"u12","unit":"kg","price":22000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p9","name":"Minyak Goreng","unitId":"u13","unit":"pcs","price":18500,"units":[],"variants":[{"unitId":"u13","name":"Bimoli 1l","unit":"pcs","price":18500,"units":[{"unitId":"u13","unit":"pcs","price":18500}]},{"unitId":"u14","name":"Bimoli 2l","unit":"pcs","price":36000,"units":[{"unitId":"u14","unit":"pcs","price":36000}]},{"unitId":"u15","name":"Tropical 1l","unit":"pcs","price":17500,"units":[{"unitId":"u15","unit":"pcs","price":17500}]},{"unitId":"u16","name":"Sania 2l","unit":"pcs","price":35500,"units":[{"unitId":"u16","unit":"pcs","price":35500}]}],"outOfStock":false,"category":"Sembako","noOwn":true},{"id":"p10","name":"Beras Premium 5kg","unitId":"u17","unit":"pcs","price":72000,"units":[{"unitId":"u17","unit":"pcs","price":72000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p11","name":"Beras Rojolele","unitId":"u18","unit":"kg","price":14500,"units":[{"unitId":"u18","unit":"kg","price":14500}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p12","name":"Telur Ayam","unitId":"u19","unit":"kg","price":29000,"units":[{"unitId":"u19","unit":"kg","price":29000},{"unitId":"u20","unit":"butir","price":2000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p13","name":"Tepung Terigu Segitiga Biru","unitId":"u21","unit":"kg","price":13000,"units":[{"unitId":"u21","unit":"kg","price":13000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p14","name":"Garam Dapur Dolphin","unitId":"u22","unit":"pcs","price":3000,"units":[{"unitId":"u22","unit":"pcs","price":3000}],"variants":[],"outOfStock":false,"category":"Sembako"},{"id":"p15","name":"Kecap Manis Bango","unitId":"u23","unit":"botol","price":14000,"units":[{"unitId":"u23","unit":"botol","price":14000},{"unitId":"u24","unit":"sachet","price":1000}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p16","name":"Saos Sambal ABC","unitId":"u25","unit":"botol","price":12500,"units":[{"unitId":"u25","unit":"botol","price":12500}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p17","name":"Royco Ayam","unitId":"u26","unit":"sachet","price":500,"units":[{"unitId":"u26","unit":"sachet","price":500},{"unitId":"u27","unit":"renteng","price":5000}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p18","name":"Masako Sapi","unitId":"u28","unit":"sachet","price":500,"units":[{"unitId":"u28","unit":"sachet","price":500},{"unitId":"u29","unit":"renteng","price":5000}],"variants":[],"outOfStock":false,"category":"Bumbu"},{"id":"p19","name":"Kopi Kapal Api Special Mix","unitId":"u30","unit":"sachet","price":1500,"units":[{"unitId":"u30","unit":"sachet","price":1500},{"unitId":"u31","unit":"renteng","price":14000},{"unitId":"u32","unit":"dus","price":130000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p20","name":"Kopi Susu ABC","unitId":"u33","unit":"sachet","price":1400,"units":[{"unitId":"u33","unit":"sachet","price":1400},{"unitId":"u34","unit":"renteng","price":13000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p21","name":"Good Day Cappuccino","unitId":"u35","unit":"sachet","price":2000,"units":[{"unitId":"u35","unit":"sachet","price":2000},{"unitId":"u36","unit":"renteng","price":18000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p22","name":"Teh Botol Sosro","unitId":"u37","unit":"botol","price":5000,"units":[{"unitId":"u37","unit":"botol","price":5000},{"unitId":"u38","unit":"dus","price":100000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p23","name":"Teh Pucuk Harum","unitId":"u39","unit":"botol","price":4000,"units":[{"unitId":"u39","unit":"botol","price":4000},{"unitId":"u40","unit":"dus","price":90000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p24","name":"Aqua 600ml","unitId":"u41","unit":"botol","price":3500,"units":[{"unitId":"u41","unit":"botol","price":3500},{"unitId":"u42","unit":"dus","price":70000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p25","name":"Aqua Galon","unitId":"u43","unit":"pcs","price":20000,"units":[{"unitId":"u43","unit":"pcs","price":20000}],"variants":[],"outOfStock":false,"category":"Minuman"},{"id":"p26","name":"Le Minerale 600ml","unitId":"u44","unit":"botol","price":3000,"units":[{"unitId":"u44","unit":"botol","price":3000},{"unitId":"u45","unit":"dus","price":60000}],"variants":[],"outOfStock":true,"category":"Minuman"},{"id":"p27","name":"Susu UHT Ultra","unitId":"u46","unit":"pcs","price":6500,"units":[{"unitId":"u46","unit":"pcs","price":6500},{"unitId":"u47","unit":"dus","price":150000}],"variants":[{"unitId":"u48","name":"Coklat","unit":"pcs","price":6500,"units":[{"unitId":"u48","unit":"pcs","price":6500}]},{"unitId":"u49","name":"Full Cream","unit":"pcs","price":6500,"units":[{"unitId":"u49","unit":"pcs","price":6500}]}],"outOfStock":false,"category":"Susu"},{"id":"p28","name":"Susu Kental Manis Frisian Flag","unitId":"u50","unit":"kaleng","price":11000,"units":[{"unitId":"u50","unit":"kaleng","price":11000}],"variants":[],"outOfStock":false,"category":"Susu"},{"id":"p29","name":"Sabun Mandi Lifebuoy","unitId":"u51","unit":"pcs","price":4500,"units":[{"unitId":"u51","unit":"pcs","price":4500}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p30","name":"Sabun Mandi Lux","unitId":"u52","unit":"pcs","price":4800,"units":[{"unitId":"u52","unit":"pcs","price":4800}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p31","name":"Shampoo Sunsilk Sachet","unitId":"u53","unit":"sachet","price":1000,"units":[{"unitId":"u53","unit":"sachet","price":1000},{"unitId":"u54","unit":"renteng","price":10000}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p32","name":"Pasta Gigi Pepsodent","unitId":"u55","unit":"pcs","price":9000,"units":[{"unitId":"u55","unit":"pcs","price":9000}],"variants":[],"outOfStock":false,"category":"Mandi"},{"id":"p33","name":"Deterjen Rinso 800g","unitId":"u56","unit":"pcs","price":21000,"units":[{"unitId":"u56","unit":"pcs","price":21000}],"variants":[],"outOfStock":false,"category":"Cuci"},{"id":"p34","name":"Sabun Cuci Piring Sunlight","unitId":"u57","unit":"pcs","price":12000,"units":[{"unitId":"u57","unit":"pcs","price":12000}],"variants":[],"outOfStock":false,"category":"Cuci"},{"id":"p35","name":"Sari Gandum Coklat","unitId":"u58","unit":"pcs","price":1500,"units":[{"unitId":"u58","unit":"pcs","price":1500},{"unitId":"u59","unit":"box","price":28000}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p36","name":"Cone Snack","unitId":"u60","unit":"pcs","price":2000,"units":[{"unitId":"u60","unit":"pcs","price":2000}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p37","name":"Wafer Tango","unitId":"u61","unit":"pcs","price":2500,"units":[{"unitId":"u61","unit":"pcs","price":2500},{"unitId":"u62","unit":"pak","price":24000}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p38","name":"Chitato Sapi Panggang","unitId":"u63","unit":"pcs","price":9500,"units":[{"unitId":"u63","unit":"pcs","price":9500}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p39","name":"Oreo Original","unitId":"u64","unit":"pcs","price":7500,"units":[{"unitId":"u64","unit":"pcs","price":7500}],"variants":[],"outOfStock":false,"category":"Snack"},{"id":"p40","name":"Roti Tawar Sari Roti","unitId":"u65","unit":"pcs","price":16000,"units":[{"unitId":"u65","unit":"pcs","price":16000}],"variants":[],"outOfStock":false,"category":"Roti"},{"id":"p41","name":"Tisu Paseo","unitId":"u66","unit":"pcs","price":12000,"units":[{"unitId":"u66","unit":"pcs","price":12000}],"variants":[],"outOfStock":false,"category":"Lain-lain"}],"_x":[]};
 var LITE = DATA.mode === 'lite'; // Kasir Lite (Item 122)
 var payEntries = [];      // pembayaran tercatat {id,a,m,n,t} (Kasir Lite T2)
 var payChangeTaken = 0;   // (lama) skalar kembalian yg sudah diserahkan; kini lewat payTaken
@@ -4440,6 +4443,7 @@ function vBegin(){
       } else if (res.length) interim += res[0].transcript;
     }
     _vInterim = interim;
+    VG.level = 1;
     vTouch();
     vRender();
   };
@@ -4485,6 +4489,7 @@ function vOpen(){
   vSheet.classList.add('show');
   document.documentElement.classList.add('modal-open');
   vStart();   // masih dalam gestur ketukan (izin mikrofon)
+  vgStart();
 }
 function vClose(){
   _vWant = false;
@@ -4494,32 +4499,87 @@ function vClose(){
   vScrim.classList.remove('show');
   vSheet.classList.remove('show');
   document.documentElement.classList.remove('modal-open');
+  vgStop();
 }
 function vInitial(n){ var m = String(n || '?').match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : '?'; }
 function vIc(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-function vRender(){
-  var body = byId('voiceBody');
-  if (!body) return;
-  var n = cartCount();
-  var paused = !_vListening && !_vWant;
-  var h = '<div class="vc-card ' + (_vListening ? 'listening' : (paused ? 'paused' : '')) + '"><div class="vc-in">';
-  h += '<div class="vc-head"><span class="vc-dot"></span><span class="vc-title">' +
-    (_vListening ? 'Pesan barang' : 'Pesan barang · dijeda') + '</span>' +
-    (n ? '<span class="vc-tally" id="vcTally">' + n + ' barang</span>' : '') +
-    '<button type="button" class="vc-ctl acc" id="vcPause" aria-label="' + (_vListening ? 'Jeda mikrofon' : 'Lanjut bicara') + '">' +
-    (_vListening ? vIc('<path d="M9 5v14M15 5v14"/>') : vIc('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>')) + '</button>' +
-    '<button type="button" class="vc-ctl ok" id="vcDone" aria-label="Selesai">' + vIc('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</button></div>';
-  if (_vInterim) {
-    var words = _vInterim.trim().split(/\s+/), last = words.pop();
-    h += '<div class="vc-text">' + esc(words.join(' ')) + (words.length ? ' ' : '') + '<span class="draft">' + esc(last || '') + '</span>' +
-      (_vListening ? '<span class="vc-bars"><i></i><i></i><i></i></span>' : '') + '</div>';
-  } else {
-    h += '<div class="vc-text vc-empty">' + (_vListening ? 'Silakan bicara…' : (_vLines.length ? 'Ketuk mikrofon untuk lanjut' : 'Ketuk mikrofon lalu bicara')) +
-      (_vListening ? '<span class="vc-bars"><i></i><i></i><i></i></span>' : '') + '</div>';
+var V_ICON_PAUSE = vIc('<path d="M9 5v14M15 5v14"/>');
+var V_ICON_MIC = vIc('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
+function vBuildSkeleton(){
+  byId('voiceBody').innerHTML =
+    '<div class="vc-card" id="vcCard"><div class="vc-fill"></div><canvas id="vcGl"></canvas><canvas id="vcPc"></canvas><div class="vc-in">' +
+    '<div class="vc-head"><span class="vc-dot"></span><span class="vc-title" id="vcTitle">Pesan barang</span><span id="vcTallySlot"></span>' +
+    '<button type="button" class="vc-ctl acc" id="vcPause" aria-label="Jeda mikrofon"></button>' +
+    '<button type="button" class="vc-ctl ok" id="vcDone" aria-label="Selesai">' + vIc('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</button></div>' +
+    '<div class="vc-text" id="vcText" hidden></div><div class="vc-hint" id="vcHint"></div></div></div>' +
+    '<div class="vc-msg" id="vcMsg" hidden></div><div class="vc-rows" id="vcRows"></div>' +
+    '<p class="vc-note">Suara diproses oleh browser Anda (Chrome dapat mengirimnya ke Google). Periksa pesanan sebelum mengirim.</p>';
+}
+var _vWords = [], _vBars = null, _vPauseKey = '';
+// Transkrip bertahap: hanya karakter BARU yang muncul (membesar 0,6->1 dgn
+// easeOutBack + warna aksen -> tinta), kata terakhir yang masih berubah redup —
+// sama dgn `VoiceCaptionCard` aplikasi.
+function vSetText(text){
+  var tx = String(text || '').trim().replace(/\s+/g, ' ');
+  var words = tx ? tx.split(' ') : [];
+  var box = byId('vcText');
+  while (_vWords.length > words.length) {
+    var gone = _vWords.pop();
+    if (gone.sp) gone.sp.parentNode && gone.sp.parentNode.removeChild(gone.sp);
+    gone.el.parentNode && gone.el.parentNode.removeChild(gone.el);
   }
-  h += '</div></div>';
-  if (_vMsg) h += '<div class="vc-msg">' + esc(_vMsg) + '</div>';
-  h += '<div class="vc-rows">';
+  for (var i = 0; i < words.length; i++) {
+    var cur = _vWords[i];
+    if (!cur) {
+      cur = {el: document.createElement('span'), text: '', sp: null};
+      cur.el.className = 'w';
+      if (i > 0) { cur.sp = document.createTextNode(' '); box.appendChild(cur.sp); }
+      box.appendChild(cur.el);
+      _vWords.push(cur);
+    }
+    if (cur.text !== words[i]) {
+      var k = 0;
+      while (k < cur.text.length && k < words[i].length && cur.text.charAt(k) === words[i].charAt(k)) k++;
+      while (cur.el.childNodes.length > k) cur.el.removeChild(cur.el.lastChild);
+      for (var j = k; j < words[i].length; j++) {
+        var c = document.createElement('span');
+        c.className = 'c';
+        c.textContent = words[i].charAt(j);
+        c.style.setProperty('--d', ((j - k) * 22) + 'ms');
+        cur.el.appendChild(c);
+      }
+      cur.text = words[i];
+    }
+    cur.el.classList.toggle('draft', _vListening && i === words.length - 1);
+  }
+  if (!_vBars) { _vBars = document.createElement('span'); _vBars.className = 'vc-bars'; _vBars.innerHTML = '<i></i><i></i><i></i>'; }
+  if (words.length && _vListening) box.appendChild(_vBars);
+  else if (_vBars.parentNode) _vBars.parentNode.removeChild(_vBars);
+  box.hidden = !words.length;
+  var hint = byId('vcHint');
+  hint.hidden = !!words.length;
+  hint.textContent = _vListening ? 'Silakan bicara…' : (_vLines.length ? 'Ketuk mikrofon untuk lanjut' : 'Ketuk mikrofon lalu bicara');
+}
+function vRender(){
+  var card = byId('vcCard');
+  if (!card) return;
+  var n = cartCount();
+  card.classList.toggle('listening', _vListening);
+  card.classList.toggle('paused', !_vListening && !_vWant);
+  byId('vcTitle').textContent = _vListening ? 'Pesan barang' : 'Pesan barang · dijeda';
+  byId('vcTallySlot').innerHTML = n ? '<span class="vc-tally" id="vcTally">' + n + ' barang</span>' : '';
+  var key = _vListening ? 'p' : 'm';
+  if (key !== _vPauseKey) {
+    _vPauseKey = key;
+    var pb = byId('vcPause');
+    pb.innerHTML = _vListening ? V_ICON_PAUSE : V_ICON_MIC;
+    pb.setAttribute('aria-label', _vListening ? 'Jeda mikrofon' : 'Lanjut bicara');
+  }
+  vSetText(_vInterim);
+  var msg = byId('vcMsg');
+  msg.hidden = !_vMsg;
+  msg.textContent = _vMsg || '';
+  var h = '';
   _vLines.forEach(function(line, i){
     if (line.state === 'undone') return;
     h += '<div class="vc-line ' + line.state + '" data-i="' + i + '"><div class="vc-top">';
@@ -4548,10 +4608,228 @@ function vRender(){
     }
     h += '</div></div>';
   });
-  h += '</div><p class="vc-note">Suara diproses oleh browser Anda (Chrome dapat mengirimnya ke Google). Periksa pesanan sebelum mengirim.</p>';
-  body.innerHTML = h;
+  byId('vcRows').innerHTML = h;
 }
+// ── Cahaya tepi kotak transkrip: PORT shader `DictationGlow` (Telegram) yg dipakai
+// aplikasi (shaders/voice_glow.frag) ke WebGL + serpihan cahaya ("kabut tipis")
+// di kanvas 2D. Level suara disimulasikan dari aktivitas hasil dengar (Web
+// Speech tak memberi amplitudo). Hanya berjalan saat modal terbuka; tanpa WebGL
+// = bingkai CSS biasa; "kurangi gerakan" = satu bingkai diam.
+var VG = {ok: null, gl: null, prog: null, u: {}, raf: 0, t0: 0, level: 0, inten: 0.35, halo: 36,
+  cw: 0, ch: 0, dpr: 1, ps: [], emit: 0, lastT: -1};
+var VG_FRAG = [
+'precision highp float;',
+'uniform vec2 uSize; uniform vec2 uOrigin; uniform float uRadius; uniform float uTime; uniform float uIntensity;',
+'uniform float uDark; uniform float uHalo; uniform float uDp; uniform float uLevel; uniform float uPulse; uniform float uPulseAng;',
+'uniform vec3 uL0; uniform vec3 uL1; uniform vec3 uL2; uniform vec3 uLHi; uniform vec3 uRim; uniform float uThin; uniform float uH;',
+'float sdRound(vec2 p, vec2 b, float r){ vec2 q = abs(p) - b + r; return length(max(q, 0.0)) + min(max(q.x, q.y), 0.0) - r; }',
+'float hotAt(float a, float t){',
+'  float h = 0.5 + 0.5 * sin(a * 2.0 + t * 1.15) * sin(a * 3.0 - t * 0.73 + 1.7);',
+'  h = smoothstep(0.15, 1.0, h);',
+'  return clamp(h * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);',
+'}',
+'void main(){',
+'  vec2 fc = vec2(gl_FragCoord.x, uH - gl_FragCoord.y);',
+'  vec2 hs = uSize * 0.5;',
+'  vec2 c = uOrigin + hs;',
+'  vec2 p = fc - c;',
+'  float d = sdRound(p, hs, uRadius);',
+'  float t = uTime;',
+'  vec2 uv = (fc - uOrigin) / max(uSize.y, 1.0);',
+'  float ang = atan(p.y / max(hs.y, 1.0), p.x / max(hs.x, 1.0));',
+'  float hot = 0.5 + 0.5 * sin(ang * 2.0 + t * 1.15) * sin(ang * 3.0 - t * 0.73 + 1.7);',
+'  hot = smoothstep(0.15, 1.0, hot);',
+'  hot = clamp(hot * (0.75 + 0.6 * uLevel) + 0.12 * uLevel, 0.0, 1.0);',
+'  vec3 cA = mix(uL0, vec3(0.12, 0.40, 1.0), uDark);',
+'  vec3 cB = mix(uL1, vec3(0.22, 0.86, 1.0), uDark);',
+'  vec3 cC = mix(uL2, vec3(0.43, 0.33, 1.0), uDark);',
+'  float tc = t * uDark;',
+'  vec3 col = mix(cA, cB, 0.5 + 0.5 * sin(ang * 1.0 + tc * 0.9));',
+'  col = mix(col, cC, 0.5 + 0.5 * sin(ang * 2.0 - tc * 0.6 + uv.x * 1.3));',
+'  float dO = max(d, 0.0);',
+'  float dI = min(d, 0.0);',
+'  float aO = 0.0;',
+'  vec3 cO = col;',
+'  {',
+'    float wav = 1.0 + (1.0 - uDark) * 0.40 * sin(ang * 3.0 + t * 1.3) * sin(ang * 2.0 - t * 0.8 + 1.1);',
+'    float halo = exp(-dO / (uHalo * mix(0.22, 0.36, uDark) * wav)) * (mix(0.58, 0.22, uDark) + mix(0.42, 0.78, uDark) * hot);',
+'    halo *= 1.0 - smoothstep(uHalo * 0.7, uHalo, dO);',
+'    aO = clamp(halo * mix(1.0 + 0.35 * uLevel, 0.85, uDark), 0.0, 1.0);',
+'    float lift = (1.0 - uDark) * 0.5 * exp(-dO / (uHalo * 0.32)) * (1.0 - smoothstep(uHalo * 0.8, uHalo * 1.1, dO));',
+'    cO = (cO * aO + vec3(1.0) * lift * (1.0 - aO)) / max(aO + lift * (1.0 - aO), 0.0001);',
+'    aO = aO + lift * (1.0 - aO);',
+'    float qb = dO / (0.6 * uDp);',
+'    float bline = (1.0 - uDark) * exp(-qb * qb) * 0.26;',
+'    vec3 bc = mix(col, uRim, 0.5) * 0.72;',
+'    cO = (cO * aO + bc * bline) / max(aO + bline, 0.0001);',
+'    aO = min(1.0, aO + bline);',
+'  }',
+'  float aI = 0.0;',
+'  vec3 cI = col;',
+'  {',
+'    float mI = smoothstep(0.0, 9.0 * uDp, -dI) * uDark * 0.55;',
+'    if (mI > 0.0) {',
+'      float wy = smoothstep(-0.35 * hs.y, 0.35 * hs.y, p.y);',
+'      float aN = atan(-1.0, p.x / max(hs.x, 1.0));',
+'      float aS = atan(1.0, p.x / max(hs.x, 1.0));',
+'      float hb = mix(hotAt(aN, t), hotAt(aS, t), wy);',
+'      vec3 cN = mix(mix(cA, cB, 0.5 + 0.5 * sin(aN + tc * 0.9)), cC, 0.5 + 0.5 * sin(aN * 2.0 - tc * 0.6 + uv.x * 1.3));',
+'      vec3 cS = mix(mix(cA, cB, 0.5 + 0.5 * sin(aS + tc * 0.9)), cC, 0.5 + 0.5 * sin(aS * 2.0 - tc * 0.6 + uv.x * 1.3));',
+'      hot = mix(hot, hb, mI);',
+'      col = mix(col, mix(cN, cS, wy), mI);',
+'    }',
+'  }',
+'  {',
+'    float rim = exp(dI / (mix(0.9, 1.4, uDark) * uDp)) * (mix(0.62, 0.45, uDark) + mix(0.38, 0.55, uDark) * hot);',
+'    float band = (exp(dI / (11.0 * uDp)) + exp(-(2.0 * hs.y + dI) / (11.0 * uDp))) * (0.25 + 0.75 * hot);',
+'    float n = sin(uv.x * 3.1 + t * 0.8 + sin(uv.y * 4.0 - t * 0.5) * 1.2) * sin(uv.y * 5.0 - t * 0.6 + sin(uv.x * 2.3 + t * 0.4) * 1.4);',
+'    n = 0.5 + 0.5 * n;',
+'    n = n * n;',
+'    float inner = n * mix(0.0, 0.20, uDark) * (0.7 + 0.5 * uLevel);',
+'    float rim2 = exp(dI / (mix(1.8, 2.2, uDark) * uDp)) * (0.5 + 0.5 * hot);',
+'    float thinK = 1.0 - 0.45 * uThin * uDark;',
+'    aI = rim * mix(0.22, 0.95, uDark) + rim2 * mix(0.02, 0.0, uDark) + (band * mix(0.0, 0.42, uDark) + inner) * thinK;',
+'    cI = mix(col, mix(uLHi, vec3(0.86, 0.95, 1.0), uDark), clamp(rim, 0.0, 1.0) * mix(0.12, 0.55, uDark));',
+'    cI = mix(cI, uRim, (1.0 - uDark) * clamp(rim * 1.2, 0.0, 1.0) * 0.85);',
+'    float wf = (1.0 - uDark) * 0.55 * (1.0 - clamp(rim * 1.3 + rim2 * 0.6, 0.0, 1.0));',
+'    cI = (cI * aI + vec3(1.0) * wf) / max(aI + wf, 0.0001);',
+'    aI += wf;',
+'    float ql = (dI + 1.4 * uDp) / (0.6 * uDp);',
+'    float hl = (1.0 - uDark) * exp(-ql * ql) * 0.6;',
+'    vec3 hlc = mix(uLHi, vec3(1.0), 0.35);',
+'    cI = (cI * aI + hlc * hl) / max(aI + hl, 0.0001);',
+'    aI = min(1.0, aI + hl);',
+'  }',
+'  float kx = smoothstep(-0.7 * uDp, 0.7 * uDp, d);',
+'  float a = mix(aI, aO, kx);',
+'  vec3 outc = (cI * aI * (1.0 - kx) + cO * aO * kx) / max(a, 0.0001);',
+'  a = clamp(a * uIntensity, 0.0, 1.0);',
+'  gl_FragColor = vec4(outc * a, a);',
+'}'].join('\n');
+function vgDark(){
+  var t = document.documentElement.getAttribute('data-theme');
+  if (t === 'dark') return true;
+  if (t === 'light') return false;
+  try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+}
+function vgInit(){
+  if (VG.ok !== null) return VG.ok;
+  VG.ok = false;
+  try {
+    var cv = byId('vcGl');
+    var gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false});
+    if (!gl) return false;
+    function sh(type, src){
+      var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
+      if (!gl.getShaderParameter(s, gl.COMPILE_STATUS)) throw new Error(gl.getShaderInfoLog(s));
+      return s;
+    }
+    var pr = gl.createProgram();
+    gl.attachShader(pr, sh(gl.VERTEX_SHADER, 'attribute vec2 a; void main(){ gl_Position = vec4(a, 0.0, 1.0); }'));
+    gl.attachShader(pr, sh(gl.FRAGMENT_SHADER, VG_FRAG));
+    gl.linkProgram(pr);
+    if (!gl.getProgramParameter(pr, gl.LINK_STATUS)) throw new Error('link');
+    gl.useProgram(pr);
+    var buf = gl.createBuffer();
+    gl.bindBuffer(gl.ARRAY_BUFFER, buf);
+    gl.bufferData(gl.ARRAY_BUFFER, new Float32Array([-1,-1, 1,-1, -1,1, 1,1]), gl.STATIC_DRAW);
+    var loc = gl.getAttribLocation(pr, 'a');
+    gl.enableVertexAttribArray(loc);
+    gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
+    ['uSize','uOrigin','uRadius','uTime','uIntensity','uDark','uHalo','uDp','uLevel','uPulse','uPulseAng','uL0','uL1','uL2','uLHi','uRim','uThin','uH']
+      .forEach(function(n){ VG.u[n] = gl.getUniformLocation(pr, n); });
+    VG.gl = gl; VG.ok = true;
+    var pcv = byId('vcPc'); VG.pctx = pcv.getContext('2d');
+  } catch (e) { VG.ok = false; }
+  return VG.ok;
+}
+function vgSpawn(w, h){
+  var top = Math.random() < 0.5, sp = 1.5 + Math.random() * 3.5;
+  VG.ps.push({x: 12 + Math.random() * Math.max(1, w - 24), y: top ? 1 : h - 1,
+    vx: (Math.random() - 0.5) * sp * 2, vy: (top ? -1 : 1) * (sp + Math.random() * 4),
+    life: 0.9 + Math.random() * 1.1, age: 0, size: 0.6 + Math.random() * 1.6,
+    alpha: 0.3 + Math.random() * 0.38, hue: Math.floor(Math.random() * 3)});
+}
+function vgFrame(ts){
+  VG.raf = requestAnimationFrame(vgFrame);
+  if (document.hidden) return;
+  var card = byId('vcCard');
+  if (!card) return;
+  var w = card.offsetWidth, h = card.offsetHeight;
+  if (!w || !h) return;
+  var dpr = Math.min(window.devicePixelRatio || 1, 2.5), H = VG.halo;
+  var cw = w + 2 * H, ch = h + 2 * H;
+  var gcv = byId('vcGl'), pcv = byId('vcPc');
+  if (VG.cw !== cw || VG.ch !== ch || VG.dpr !== dpr) {
+    VG.cw = cw; VG.ch = ch; VG.dpr = dpr;
+    [gcv, pcv].forEach(function(c){
+      c.style.width = cw + 'px'; c.style.height = ch + 'px';
+      c.style.left = (-H - 1) + 'px'; c.style.top = (-H - 1) + 'px';
+      c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
+    });
+    if (VG.gl) VG.gl.viewport(0, 0, gcv.width, gcv.height);
+  }
+  var t = (ts - VG.t0) / 1000;
+  var dt = VG.lastT < 0 ? 0 : Math.min(0.05, Math.max(0, t - VG.lastT)); VG.lastT = t;
+  var breath = 0.5 + 0.5 * Math.sin(t * Math.PI);
+  VG.level = Math.max(VG.level * 0.93, _vListening ? 0.1 * breath : 0);
+  VG.inten += ((_vListening ? 1 : 0.35) - VG.inten) * 0.08;
+  var dark = vgDark();
+  var gl = VG.gl;
+  if (gl) {
+    var u = VG.u, L = VG.level, halo = (26 + (dark ? 4 : 10) * Math.min(1, L)) * dpr;
+    gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
+    gl.uniform2f(u.uSize, w * dpr, h * dpr);
+    gl.uniform2f(u.uOrigin, (H + 1) * dpr, (H + 1) * dpr);
+    gl.uniform1f(u.uRadius, Math.min(20, h / 2) * dpr);
+    gl.uniform1f(u.uTime, t);
+    gl.uniform1f(u.uIntensity, VG.inten);
+    gl.uniform1f(u.uDark, dark ? 1 : 0);
+    gl.uniform1f(u.uHalo, halo);
+    gl.uniform1f(u.uDp, dpr);
+    gl.uniform1f(u.uLevel, L);
+    gl.uniform1f(u.uPulse, -1); gl.uniform1f(u.uPulseAng, 0);
+    gl.uniform3f(u.uL0, 0.08, 0.73, 0.76); gl.uniform3f(u.uL1, 0.10, 0.74, 0.52);
+    gl.uniform3f(u.uL2, 0.19, 0.60, 0.93); gl.uniform3f(u.uLHi, 0.72, 0.98, 0.90);
+    gl.uniform3f(u.uRim, 0.05, 0.55, 0.62);
+    gl.uniform1f(u.uThin, 1); gl.uniform1f(u.uH, gcv.height);
+    gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
+  }
+  // serpihan cahaya halus (<=90, umur 0,9-2 dtk)
+  var ctx = VG.pctx;
+  if (ctx) {
+    {
+      for (var i = 0; i < VG.ps.length; i++) { var q = VG.ps[i]; q.age += dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+      VG.ps = VG.ps.filter(function(q){ return q.age < q.life; });
+      VG.emit += dt * (10 + 36 * VG.level);
+      while (VG.emit >= 1 && VG.ps.length < 90) { VG.emit -= 1; vgSpawn(w, h); }
+      if (VG.emit > 3) VG.emit = 0;
+    }
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    ctx.clearRect(0, 0, pcv.width, pcv.height);
+    var pal = dark ? ['56,216,255', '110,139,255', '191,216,255'] : ['20,179,182', '31,180,135', '45,159,227'];
+    for (var j = 0; j < VG.ps.length; j++) {
+      var p = VG.ps[j], k = Math.min(1, p.age / p.life);
+      var al = p.alpha * Math.sin(Math.PI * k) * VG.inten;
+      ctx.fillStyle = 'rgba(' + pal[p.hue] + ',' + Math.max(0, Math.min(1, al)) + ')';
+      ctx.beginPath();
+      ctx.arc((H + 1 + p.x) * dpr, (H + 1 + p.y) * dpr, p.size * dpr, 0, 6.2832);
+      ctx.fill();
+    }
+  }
+}
+function vgStart(){
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (!vgInit()) return;
+  VG.t0 = performance.now(); VG.lastT = -1; VG.ps = []; VG.level = 0.3; VG.inten = 0.35;
+  cancelAnimationFrame(VG.raf);
+  if (reduced) { vgFrame(VG.t0 + 600); cancelAnimationFrame(VG.raf); return; }
+  VG.raf = requestAnimationFrame(vgFrame);
+}
+function vgStop(){ cancelAnimationFrame(VG.raf); VG.raf = 0; }
 if (vSheet) {
+  vBuildSkeleton();
   byId('voiceBody').addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
