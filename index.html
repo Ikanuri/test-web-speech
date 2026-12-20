@@ -229,34 +229,44 @@ body{
 .search.has-text .go .arr{display:none;}
 .search.has-text .go .x{display:block;}
 .search.has-text .go{background:transparent;border:1.5px solid var(--ink-3);color:var(--ink-2);box-shadow:none;}
-/* ── Pesan lewat suara (Item 145): tombol mic + modal. Kartu transkrip = desain
-   `VoiceCaptionCard` aplikasi (bingkai gradien bercahaya, judul aksen, ✓ bulat);
-   baris barang = gaya baris suara aplikasi. */
-.mic{width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:transparent;color:var(--ink-2);
-  flex-shrink:0;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+/* ── Pesan lewat suara (Item 145): kolom cari BERUBAH jadi kartu transkrip (seperti
+   aplikasi). Mikrofon tanpa lingkaran; ikonnya bertransformasi mic <-> jeda. */
+.search-wrap{position:relative;}
+.mic{width:40px;height:40px;border:none;background:transparent;color:var(--ink-2);border-radius:50%;flex-shrink:0;
+  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;position:relative;-webkit-tap-highlight-color:transparent;}
 .mic[hidden]{display:none;}
-.mic svg{width:19px;height:19px;}
-.mic:active{transform:scale(.94);}
-#voiceScrim{z-index:40;}
-#voiceSheet{z-index:41;}
-#voiceBody{padding:10px 14px 16px;}
-.vc-card{position:relative;border-radius:20px;margin-top:4px;}
-.vc-fill{position:absolute;inset:0;border-radius:20px;background:var(--card);border:1px solid var(--line);}
-.vc-card canvas{position:absolute;pointer-events:none;}
-.vc-in{position:relative;z-index:1;padding:10px 10px 12px 14px;}
-.vc-head{display:flex;align-items:center;gap:8px;min-height:40px;}
-.vc-dot{width:8px;height:8px;border-radius:50%;background:#e5484d;flex-shrink:0;}
-.vc-card.paused .vc-dot,.vc-card:not(.listening) .vc-dot{background:var(--ink-3);}
-.vc-title{flex:1;min-width:0;font-size:11.5px;font-weight:800;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+.mic svg{position:absolute;width:21px;height:21px;transition:transform .36s cubic-bezier(.34,1.56,.64,1),opacity .2s ease;}
+.mic .ic-pause{opacity:0;transform:rotate(-90deg) scale(.4);}
+.search.voice.listening .mic .ic-mic{opacity:0;transform:rotate(90deg) scale(.4);}
+.search.voice.listening .mic .ic-pause{opacity:1;transform:none;}
+.search.voice .mic{color:var(--accent);}
+.mic:active{transform:scale(.92);}
+.search .vc-only{display:none;}
+.search canvas{position:absolute;pointer-events:none;z-index:0;display:none;}
+.search.voice canvas{display:block;}
+.search.voice{display:grid;height:auto;min-height:52px;grid-template-columns:auto minmax(0,1fr) auto auto auto auto;
+  grid-template-areas:"dot title tally x mic ok" "txt txt txt txt txt txt";align-items:center;column-gap:8px;row-gap:0;
+  padding:6px 6px 12px 14px;border-radius:20px;border-color:var(--line);}
+.search.voice .mag,.search.voice .q-box,.search.voice .go{display:none;}
+.search.voice .vc-only{display:flex;position:relative;z-index:1;animation:vcIn .34s cubic-bezier(.23,1,.32,1) both;}
+.search.voice .mic{grid-area:mic;z-index:1;}
+.vc-dot{grid-area:dot;width:8px;height:8px;border-radius:50%;background:#e5484d;}
+.search.voice:not(.listening) .vc-dot{background:var(--ink-3);}
+.vc-title{grid-area:title;font-size:11.5px;font-weight:800;color:var(--accent);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;}
+#vcTallySlot{grid-area:tally;}
 .vc-tally{font-size:11px;font-weight:800;color:var(--accent);background:rgba(201,100,66,.14);border-radius:10px;padding:2px 8px;white-space:nowrap;}
+#vcCancel{grid-area:x;}
+#vcDone{grid-area:ok;}
+.search.voice .vc-body{grid-area:txt;display:block;padding:2px 8px 0 0;}
 .vc-ctl{width:40px;height:40px;border-radius:50%;border:none;background:transparent;color:var(--ink);flex-shrink:0;
-  display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0;}
+  align-items:center;justify-content:center;cursor:pointer;padding:0;}
 .vc-ctl svg{width:22px;height:22px;}
-.vc-ctl.acc{color:var(--accent);}
 .vc-ctl.ok{background:var(--accent);color:#fff;}
 .vc-ctl:active{transform:scale(.93);}
-.vc-text{margin:2px 4px 0 0;font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);min-height:22px;overflow-wrap:anywhere;}
-.vc-hint{color:var(--ink-3);font-size:16px;font-weight:600;line-height:1.35;min-height:22px;margin:2px 4px 0 0;}
+@keyframes vcIn{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+@media (prefers-reduced-motion:reduce){.search.voice .vc-only{animation:none;}.mic svg{transition:none;}}
+.vc-text{font-size:16px;font-weight:600;line-height:1.35;color:var(--ink);min-height:22px;overflow-wrap:anywhere;}
+.vc-hint{color:var(--ink-3);font-size:16px;font-weight:600;line-height:1.35;min-height:22px;}
 .vc-text[hidden],.vc-hint[hidden]{display:none;}
 .vc-text .w{display:inline-block;white-space:nowrap;transition:opacity .3s ease;}
 .vc-text .w.draft{opacity:.5;}
@@ -269,8 +279,11 @@ body{
 .vc-bars i:nth-child(1){height:6px;}.vc-bars i:nth-child(2){height:12px;animation-delay:.15s;}.vc-bars i:nth-child(3){height:8px;animation-delay:.3s;}
 @keyframes vcBar{0%,100%{transform:scaleY(.55);}50%{transform:scaleY(1);}}
 @media (prefers-reduced-motion:reduce){.vc-bars i{animation:none;}}
-.vc-msg{margin:10px 2px 0;font-size:12.5px;color:#d64545;line-height:1.4;}
-.vc-rows{margin-top:12px;display:flex;flex-direction:column;gap:8px;max-height:46vh;overflow-y:auto;overscroll-behavior:contain;}
+#vcRows{position:absolute;left:16px;right:16px;z-index:30;background:var(--panel);border:1px solid var(--line);border-radius:18px;
+  box-shadow:0 12px 32px rgba(0,0,0,.16);padding:10px;max-height:min(46vh,380px);overflow-y:auto;overscroll-behavior:contain;
+  display:none;flex-direction:column;gap:8px;}
+#vcRows.show{display:flex;animation:vcIn .28s cubic-bezier(.23,1,.32,1) both;}
+.vc-msg{font-size:12.5px;color:#d64545;line-height:1.4;}
 .vc-line{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:9px 10px;}
 .vc-line.pick{border-color:var(--accent);}
 .vc-top{display:flex;align-items:center;gap:10px;}
@@ -293,7 +306,6 @@ body{
 .vc-cands{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 0 0;}
 .vc-cands button,.vc-find{border:1px solid var(--accent);background:transparent;color:var(--accent);border-radius:999px;padding:5px 11px;font-size:12.5px;cursor:pointer;font-family:var(--font);}
 .vc-find{margin:8px 0 0 0;}
-.vc-note{font-size:11px;color:var(--ink-3);margin:12px 4px 0;line-height:1.4;}
 .landing-below{display:none;padding:2px 16px 150px;}
 #pageMenu[data-view="landing"] .landing-below{display:block;}
 .cats-wrap{position:relative;margin:8px -16px 0;}
@@ -1267,9 +1279,10 @@ textarea.tfield{resize:none;min-height:64px;}
               <input id="q" type="text" placeholder="Cari barang…" autocomplete="off" autocapitalize="off" spellcheck="false" enterkeyhint="search" aria-label="Cari barang" />
               <div class="ph off" id="phLayer" aria-hidden="true"><span class="cur" id="phA"></span><span class="down" id="phB"></span></div>
             </div>
-            <button class="mic" id="micBtn" type="button" aria-label="Pesan lewat suara" hidden><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg></button>
+            <span class="vc-only vc-dot"></span><span class="vc-only vc-title" id="vcTitle">Pesan barang</span><span class="vc-only" id="vcTallySlot"></span><button type="button" class="vc-only vc-ctl" id="vcCancel" aria-label="Batalkan"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button><button class="mic" id="micBtn" type="button" aria-label="Pesan lewat suara" hidden><svg class="ic-mic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/></svg><svg class="ic-pause" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M9 5v14M15 5v14"/></svg></button><button type="button" class="vc-only vc-ctl ok" id="vcDone" aria-label="Selesai"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></button><div class="vc-only vc-body"><div class="vc-text" id="vcText" hidden></div><div class="vc-hint" id="vcHint"></div></div>
             <button class="go" id="goBtn" type="button" aria-label="Cari" hidden><svg class="arr" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14"/><path d="M13 6l6 6-6 6"/></svg><svg class="x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18"/></svg></button>
           </div>
+          <div id="vcRows"></div>
         </div>
         <div class="cat-row" id="catRow" role="group" aria-label="Kategori"></div>
       </div>
@@ -1387,12 +1400,6 @@ textarea.tfield{resize:none;min-height:64px;}
       </button>
     </div>
   </div>
-</div>
-
-<div class="scrim" id="voiceScrim"></div>
-<div class="sheet" id="voiceSheet" role="dialog" aria-label="Pesan lewat suara">
-  <div class="sheet-grip"></div>
-  <div id="voiceBody"></div>
 </div>
 
 <div class="scrim" id="itemScrim"></div>
@@ -4325,14 +4332,14 @@ goBtn.addEventListener('click', function(){
   }
 });
 
-// ── Pesan lewat suara (Item 145 A2). Web Speech API (`webkitSpeechRecognition`,
-// id-ID): tombol mic HANYA tampil bila browser mendukung. Ucapan -> diurai
-// (jumlah/satuan/nama) -> dicocokkan ke produk. PERILAKU = aplikasi: produk
-// yang cocok UNIK langsung masuk pesanan (bisa "Batalkan"); yang ambigu
-// menunggu pilihan "Maksud Anda?"; stok habis / tak ketemu hanya ditandai.
-// Suara diproses oleh browser (Chrome dapat mengirimnya ke server Google).
-var vMicBtn = byId('micBtn'), vSheet = byId('voiceSheet'), vScrim = byId('voiceScrim');
-var _vRec = null, _vListening = false, _vItems = null, _vLines = [], _vInterim = '', _vMsg = '';
+// ── Pesan lewat suara (Item 145 A2). Web Speech API (`webkitSpeechRecognition`, id-ID).
+// Perilaku = aplikasi: ketuk mikrofon -> kolom cari BERUBAH jadi kartu transkrip
+// bercahaya (judul, ✕ batal, jeda/mic, ✓ selesai, transkrip hidup); produk cocok UNIK
+// langsung masuk pesanan, ambigu = "Maksud Anda?", stok habis/tak ketemu ditandai.
+// Mikrofon berkelanjutan sampai ✓/✕ (atau 20 dtk hening). Suara diproses oleh
+// browser (Chrome dapat mengirimnya ke server Google).
+var vBox = byId('searchBox'), vMicBtn = byId('micBtn'), vRowsEl = byId('vcRows');
+var _vRec = null, _vListening = false, _vActive = false, _vItems = null, _vLines = [], _vInterim = '', _vMsg = '';
 function vSR(){ return window.SpeechRecognition || window.webkitSpeechRecognition || null; }
 function vItems(){
   if (_vItems) return _vItems;
@@ -4351,7 +4358,6 @@ function vPickUnit(it, want){
   if (want) { for (var i = 0; i < it.units.length; i++) { if (canonVoiceUnit(it.units[i].unit) === want) return it.units[i]; } }
   return it.units[0];
 }
-// Masukkan baris ke pesanan SEKARANG (state 'added'); tak bisa bila stok habis.
 function vAddLine(line, it){
   line.sel = it;
   line.unit = vPickUnit(it, line.part.unit);
@@ -4388,12 +4394,6 @@ var V_ERR = {
   'network': 'Pengenalan suara butuh koneksi internet.',
   'language-not-supported': 'Bahasa Indonesia belum didukung di browser ini.'
 };
-// Mode BERKELANJUTAN: mikrofon tetap menyala sampai pelanggan mengetuk mikrofon
-// / "Selesai" (atau 20 dtk tanpa suara). Tiap kalimat final langsung diurai &
-// dimasukkan (jeda panjang tak mematikan mikrofon). Browser yang menutup sesi
-// sendiri (batas waktu Chrome) dimulai ulang otomatis. Bug Chrome Android: hasil
-// final bisa KUMULATIF/ganda -> bagian yang sudah diproses dibuang (awalan teks)
-// & final kembar <1,2 dtk diabaikan (sama dgn `VoiceSession._commit` di app).
 var _vWant = false, _vConsumed = '', _vLastNorm = '', _vLastAt = 0, _vIdleT = null, _vRestarts = [];
 function vTouch(){
   clearTimeout(_vIdleT);
@@ -4403,7 +4403,6 @@ function vTouch(){
     vStop();
   }, 20000);
 }
-// Satu hasil final (alternatif [top, ...]) -> buang bagian yang sudah diproses.
 function vFinalChunk(alts){
   var norm = normSearch(alts[0]);
   if (!norm) return;
@@ -4417,7 +4416,7 @@ function vFinalChunk(alts){
   _vConsumed = cumulative ? norm : (_vConsumed ? _vConsumed + ' ' + norm : norm);
   if (!delta.length) return;
   var now = Date.now();
-  if (delta[0] === _vLastNorm && now - _vLastAt < 1200) return;   // final kembar
+  if (delta[0] === _vLastNorm && now - _vLastAt < 1200) return;
   _vLastNorm = delta[0]; _vLastAt = now;
   vHandleTexts(delta);
 }
@@ -4429,7 +4428,7 @@ function vBegin(){
   rec.interimResults = true;
   rec.maxAlternatives = 5;
   rec.continuous = true;
-  _vConsumed = '';   // indeks hasil & kumulatif dihitung per sesi
+  _vConsumed = '';
   rec.onresult = function(e){
     var interim = '';
     for (var i = e.resultIndex; i < e.results.length; i++) {
@@ -4448,14 +4447,14 @@ function vBegin(){
     vRender();
   };
   rec.onerror = function(e){
-    if (e.error === 'no-speech' || e.error === 'aborted') return;   // tak fatal: sesi dimulai ulang
+    if (e.error === 'no-speech' || e.error === 'aborted') return;
     gotErr = true;
     _vWant = false;
     _vMsg = V_ERR[e.error] || ('Pengenalan suara gagal (' + e.error + ').');
   };
   rec.onend = function(){
     _vRec = null;
-    if (_vInterim) { vFinalChunk([_vInterim]); }   // sisa ucapan yang belum sempat final
+    if (_vInterim) { vFinalChunk([_vInterim]); }
     _vInterim = '';
     if (_vWant && !gotErr) {
       var now = Date.now();
@@ -4483,50 +4482,59 @@ function vStop(){
   clearTimeout(_vIdleT);
   if (_vRec) { try { _vRec.stop(); } catch (e) {} } else { _vListening = false; vRender(); }
 }
+// ── Transisi kolom cari <-> kartu transkrip: tinggi dianimasikan (WAAPI) & ikon
+// mikrofon berpindah tempat (FLIP) sambil berubah bentuk (mic <-> jeda lewat CSS).
+function vMorph(toVoice){
+  var h0 = vBox.offsetHeight, m0 = vMicBtn.getBoundingClientRect();
+  vBox.classList.toggle('voice', toVoice);
+  vBox.classList.toggle('listening', toVoice && _vListening);
+  var h1 = vBox.offsetHeight, m1 = vMicBtn.getBoundingClientRect();
+  var reduced = false;
+  try { reduced = window.matchMedia('(prefers-reduced-motion: reduce)').matches; } catch (e) {}
+  if (reduced || !vBox.animate) return;
+  var ease = 'cubic-bezier(.23,1,.32,1)';
+  vBox.animate([{height: h0 + 'px'}, {height: h1 + 'px'}], {duration: 340, easing: ease});
+  vMicBtn.animate([{transform: 'translate(' + (m0.left - m1.left) + 'px,' + (m0.top - m1.top) + 'px)'}, {transform: 'none'}],
+    {duration: 420, easing: 'cubic-bezier(.34,1.3,.64,1)'});
+}
 function vOpen(){
+  if (_vActive) return;
+  _vActive = true;
   _vLines = []; _vMsg = ''; _vInterim = '';
-  vScrim.classList.add('show');
-  vSheet.classList.add('show');
-  document.documentElement.classList.add('modal-open');
-  vStart();   // masih dalam gestur ketukan (izin mikrofon)
+  try { document.activeElement && document.activeElement.blur(); } catch (e) {}
+  _vListening = false;
+  vMorph(true);
+  vStart();    // masih dalam gestur ketukan (izin mikrofon)
   vgStart();
+  vRender();
 }
 function vClose(){
+  if (!_vActive) return;
+  _vActive = false;
   _vWant = false;
   clearTimeout(_vIdleT);
   if (_vRec) { try { _vRec.abort(); } catch (e) {} }
-  _vListening = false; _vRec = null;
-  vScrim.classList.remove('show');
-  vSheet.classList.remove('show');
-  document.documentElement.classList.remove('modal-open');
+  _vListening = false; _vRec = null; _vInterim = '';
+  vMorph(false);
   vgStop();
+  vRender();
+}
+function vCancelAll(){
+  var added = _vLines.filter(function(l){ return l.state === 'added'; });
+  if (added.length && !window.confirm('Batalkan ' + added.length + ' barang yang ditambahkan lewat suara?')) return;
+  added.forEach(vUndoLine);
+  vClose();
 }
 function vInitial(n){ var m = String(n || '?').match(/[A-Za-z0-9]/); return m ? m[0].toUpperCase() : '?'; }
-function vIc(d){ return '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + d + '</svg>'; }
-var V_ICON_PAUSE = vIc('<path d="M9 5v14M15 5v14"/>');
-var V_ICON_MIC = vIc('<rect x="9" y="3" width="6" height="11" rx="3"/><path d="M5 11a7 7 0 0 0 14 0M12 18v3"/>');
-function vBuildSkeleton(){
-  byId('voiceBody').innerHTML =
-    '<div class="vc-card" id="vcCard"><div class="vc-fill"></div><canvas id="vcGl"></canvas><canvas id="vcPc"></canvas><div class="vc-in">' +
-    '<div class="vc-head"><span class="vc-dot"></span><span class="vc-title" id="vcTitle">Pesan barang</span><span id="vcTallySlot"></span>' +
-    '<button type="button" class="vc-ctl acc" id="vcPause" aria-label="Jeda mikrofon"></button>' +
-    '<button type="button" class="vc-ctl ok" id="vcDone" aria-label="Selesai">' + vIc('<path d="M5 12.5l4.5 4.5L19 7.5"/>') + '</button></div>' +
-    '<div class="vc-text" id="vcText" hidden></div><div class="vc-hint" id="vcHint"></div></div></div>' +
-    '<div class="vc-msg" id="vcMsg" hidden></div><div class="vc-rows" id="vcRows"></div>' +
-    '<p class="vc-note">Suara diproses oleh browser Anda (Chrome dapat mengirimnya ke Google). Periksa pesanan sebelum mengirim.</p>';
-}
-var _vWords = [], _vBars = null, _vPauseKey = '';
-// Transkrip bertahap: hanya karakter BARU yang muncul (membesar 0,6->1 dgn
-// easeOutBack + warna aksen -> tinta), kata terakhir yang masih berubah redup —
-// sama dgn `VoiceCaptionCard` aplikasi.
+var _vWords = [], _vBars = null;
 function vSetText(text){
   var tx = String(text || '').trim().replace(/\s+/g, ' ');
   var words = tx ? tx.split(' ') : [];
   var box = byId('vcText');
   while (_vWords.length > words.length) {
     var gone = _vWords.pop();
-    if (gone.sp) gone.sp.parentNode && gone.sp.parentNode.removeChild(gone.sp);
-    gone.el.parentNode && gone.el.parentNode.removeChild(gone.el);
+    if (gone.sp && gone.sp.parentNode) gone.sp.parentNode.removeChild(gone.sp);
+    if (gone.el.parentNode) gone.el.parentNode.removeChild(gone.el);
   }
   for (var i = 0; i < words.length; i++) {
     var cur = _vWords[i];
@@ -4561,25 +4569,15 @@ function vSetText(text){
   hint.textContent = _vListening ? 'Silakan bicara…' : (_vLines.length ? 'Ketuk mikrofon untuk lanjut' : 'Ketuk mikrofon lalu bicara');
 }
 function vRender(){
-  var card = byId('vcCard');
-  if (!card) return;
+  if (!vBox) return;
+  vBox.classList.toggle('listening', _vActive && _vListening);
+  vMicBtn.setAttribute('aria-label', !_vActive ? 'Pesan lewat suara' : (_vListening ? 'Jeda mikrofon' : 'Lanjut bicara'));
+  if (!_vActive) { vRowsEl.classList.remove('show'); return; }
   var n = cartCount();
-  card.classList.toggle('listening', _vListening);
-  card.classList.toggle('paused', !_vListening && !_vWant);
   byId('vcTitle').textContent = _vListening ? 'Pesan barang' : 'Pesan barang · dijeda';
   byId('vcTallySlot').innerHTML = n ? '<span class="vc-tally" id="vcTally">' + n + ' barang</span>' : '';
-  var key = _vListening ? 'p' : 'm';
-  if (key !== _vPauseKey) {
-    _vPauseKey = key;
-    var pb = byId('vcPause');
-    pb.innerHTML = _vListening ? V_ICON_PAUSE : V_ICON_MIC;
-    pb.setAttribute('aria-label', _vListening ? 'Jeda mikrofon' : 'Lanjut bicara');
-  }
   vSetText(_vInterim);
-  var msg = byId('vcMsg');
-  msg.hidden = !_vMsg;
-  msg.textContent = _vMsg || '';
-  var h = '';
+  var h = _vMsg ? '<div class="vc-msg">' + esc(_vMsg) + '</div>' : '';
   _vLines.forEach(function(line, i){
     if (line.state === 'undone') return;
     h += '<div class="vc-line ' + line.state + '" data-i="' + i + '"><div class="vc-top">';
@@ -4608,15 +4606,10 @@ function vRender(){
     }
     h += '</div></div>';
   });
-  byId('vcRows').innerHTML = h;
+  vRowsEl.innerHTML = h;
+  vRowsEl.classList.toggle('show', !!h);
+  vRowsEl.style.top = (vBox.offsetTop + vBox.offsetHeight + 8) + 'px';
 }
-// ── Cahaya tepi kotak transkrip: PORT shader `DictationGlow` (Telegram) yg dipakai
-// aplikasi (shaders/voice_glow.frag) ke WebGL + serpihan cahaya ("kabut tipis")
-// di kanvas 2D. Level suara disimulasikan dari aktivitas hasil dengar (Web
-// Speech tak memberi amplitudo). Hanya berjalan saat modal terbuka; tanpa WebGL
-// = bingkai CSS biasa; "kurangi gerakan" = satu bingkai diam.
-var VG = {ok: null, gl: null, prog: null, u: {}, raf: 0, t0: 0, level: 0, inten: 0.35, halo: 36,
-  cw: 0, ch: 0, dpr: 1, ps: [], emit: 0, lastT: -1};
 var VG_FRAG = [
 'precision highp float;',
 'uniform vec2 uSize; uniform vec2 uOrigin; uniform float uRadius; uniform float uTime; uniform float uIntensity;',
@@ -4712,12 +4705,16 @@ function vgDark(){
   if (t === 'light') return false;
   try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
 }
+var VG = {ok: null, gl: null, u: {}, raf: 0, t0: 0, level: 0, inten: 0.35, halo: 36, cw: 0, ch: 0, dpr: 1, ps: [], emit: 0, lastT: -1, gcv: null, pcv: null};
 function vgInit(){
   if (VG.ok !== null) return VG.ok;
   VG.ok = false;
   try {
-    var cv = byId('vcGl');
-    var gl = cv.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false});
+    var g = document.createElement('canvas'), pc = document.createElement('canvas');
+    g.id = 'vcGl'; pc.id = 'vcPc';
+    vBox.insertBefore(pc, vBox.firstChild); vBox.insertBefore(g, vBox.firstChild);
+    VG.gcv = g; VG.pcv = pc;
+    var gl = g.getContext('webgl', {alpha: true, premultipliedAlpha: true, antialias: false});
     if (!gl) return false;
     function sh(type, src){
       var s = gl.createShader(type); gl.shaderSource(s, src); gl.compileShader(s);
@@ -4738,8 +4735,7 @@ function vgInit(){
     gl.vertexAttribPointer(loc, 2, gl.FLOAT, false, 0, 0);
     ['uSize','uOrigin','uRadius','uTime','uIntensity','uDark','uHalo','uDp','uLevel','uPulse','uPulseAng','uL0','uL1','uL2','uLHi','uRim','uThin','uH']
       .forEach(function(n){ VG.u[n] = gl.getUniformLocation(pr, n); });
-    VG.gl = gl; VG.ok = true;
-    var pcv = byId('vcPc'); VG.pctx = pcv.getContext('2d');
+    VG.gl = gl; VG.pctx = pc.getContext('2d'); VG.ok = true;
   } catch (e) { VG.ok = false; }
   return VG.ok;
 }
@@ -4752,19 +4748,16 @@ function vgSpawn(w, h){
 }
 function vgFrame(ts){
   VG.raf = requestAnimationFrame(vgFrame);
-  if (document.hidden) return;
-  var card = byId('vcCard');
-  if (!card) return;
-  var w = card.offsetWidth, h = card.offsetHeight;
+  if (document.hidden || !_vActive) return;
+  var w = vBox.offsetWidth, h = vBox.offsetHeight;
   if (!w || !h) return;
   var dpr = Math.min(window.devicePixelRatio || 1, 2.5), H = VG.halo;
-  var cw = w + 2 * H, ch = h + 2 * H;
-  var gcv = byId('vcGl'), pcv = byId('vcPc');
+  var cw = w + 2 * H, ch = h + 2 * H, gcv = VG.gcv, pcv = VG.pcv;
   if (VG.cw !== cw || VG.ch !== ch || VG.dpr !== dpr) {
     VG.cw = cw; VG.ch = ch; VG.dpr = dpr;
     [gcv, pcv].forEach(function(c){
       c.style.width = cw + 'px'; c.style.height = ch + 'px';
-      c.style.left = (-H - 1) + 'px'; c.style.top = (-H - 1) + 'px';
+      c.style.left = (-H - 1.5) + 'px'; c.style.top = (-H - 1.5) + 'px';
       c.width = Math.round(cw * dpr); c.height = Math.round(ch * dpr);
     });
     if (VG.gl) VG.gl.viewport(0, 0, gcv.width, gcv.height);
@@ -4774,13 +4767,12 @@ function vgFrame(ts){
   var breath = 0.5 + 0.5 * Math.sin(t * Math.PI);
   VG.level = Math.max(VG.level * 0.93, _vListening ? 0.1 * breath : 0);
   VG.inten += ((_vListening ? 1 : 0.35) - VG.inten) * 0.08;
-  var dark = vgDark();
-  var gl = VG.gl;
+  var dark = vgDark(), gl = VG.gl;
   if (gl) {
     var u = VG.u, L = VG.level, halo = (26 + (dark ? 4 : 10) * Math.min(1, L)) * dpr;
     gl.clearColor(0, 0, 0, 0); gl.clear(gl.COLOR_BUFFER_BIT);
     gl.uniform2f(u.uSize, w * dpr, h * dpr);
-    gl.uniform2f(u.uOrigin, (H + 1) * dpr, (H + 1) * dpr);
+    gl.uniform2f(u.uOrigin, H * dpr, H * dpr);
     gl.uniform1f(u.uRadius, Math.min(20, h / 2) * dpr);
     gl.uniform1f(u.uTime, t);
     gl.uniform1f(u.uIntensity, VG.inten);
@@ -4795,16 +4787,13 @@ function vgFrame(ts){
     gl.uniform1f(u.uThin, 1); gl.uniform1f(u.uH, gcv.height);
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
-  // serpihan cahaya halus (<=90, umur 0,9-2 dtk)
   var ctx = VG.pctx;
   if (ctx) {
-    {
-      for (var i = 0; i < VG.ps.length; i++) { var q = VG.ps[i]; q.age += dt; q.x += q.vx * dt; q.y += q.vy * dt; }
-      VG.ps = VG.ps.filter(function(q){ return q.age < q.life; });
-      VG.emit += dt * (10 + 36 * VG.level);
-      while (VG.emit >= 1 && VG.ps.length < 90) { VG.emit -= 1; vgSpawn(w, h); }
-      if (VG.emit > 3) VG.emit = 0;
-    }
+    for (var i = 0; i < VG.ps.length; i++) { var q = VG.ps[i]; q.age += dt; q.x += q.vx * dt; q.y += q.vy * dt; }
+    VG.ps = VG.ps.filter(function(q){ return q.age < q.life; });
+    VG.emit += dt * (10 + 36 * VG.level);
+    while (VG.emit >= 1 && VG.ps.length < 90) { VG.emit -= 1; vgSpawn(w, h); }
+    if (VG.emit > 3) VG.emit = 0;
     ctx.setTransform(1, 0, 0, 1, 0, 0);
     ctx.clearRect(0, 0, pcv.width, pcv.height);
     var pal = dark ? ['56,216,255', '110,139,255', '191,216,255'] : ['20,179,182', '31,180,135', '45,159,227'];
@@ -4813,7 +4802,7 @@ function vgFrame(ts){
       var al = p.alpha * Math.sin(Math.PI * k) * VG.inten;
       ctx.fillStyle = 'rgba(' + pal[p.hue] + ',' + Math.max(0, Math.min(1, al)) + ')';
       ctx.beginPath();
-      ctx.arc((H + 1 + p.x) * dpr, (H + 1 + p.y) * dpr, p.size * dpr, 0, 6.2832);
+      ctx.arc((H + p.x) * dpr, (H + p.y) * dpr, p.size * dpr, 0, 6.2832);
       ctx.fill();
     }
   }
@@ -4824,17 +4813,14 @@ function vgStart(){
   if (!vgInit()) return;
   VG.t0 = performance.now(); VG.lastT = -1; VG.ps = []; VG.level = 0.3; VG.inten = 0.35;
   cancelAnimationFrame(VG.raf);
-  if (reduced) { vgFrame(VG.t0 + 600); cancelAnimationFrame(VG.raf); return; }
+  if (reduced) { VG.raf = requestAnimationFrame(function(ts){ vgFrame(ts); cancelAnimationFrame(VG.raf); }); return; }
   VG.raf = requestAnimationFrame(vgFrame);
 }
 function vgStop(){ cancelAnimationFrame(VG.raf); VG.raf = 0; }
-if (vSheet) {
-  vBuildSkeleton();
-  byId('voiceBody').addEventListener('click', function(e){
+if (vBox && vMicBtn) {
+  vRowsEl.addEventListener('click', function(e){
     var b = e.target.closest ? e.target.closest('button') : null;
     if (!b) return;
-    if (b.id === 'vcPause') { if (_vListening || _vWant) vStop(); else vStart(); return; }
-    if (b.id === 'vcDone') { vClose(); return; }
     var row = b.closest('.vc-line');
     if (!row) return;
     var line = _vLines[parseInt(row.getAttribute('data-i'), 10)];
@@ -4859,7 +4845,7 @@ if (vSheet) {
     }
     vRender();
   });
-  byId('voiceBody').addEventListener('change', function(e){
+  vRowsEl.addEventListener('change', function(e){
     var sel = e.target;
     if (!sel || sel.getAttribute('data-a') !== 'unit') return;
     var row = sel.closest('.vc-line');
@@ -4874,11 +4860,14 @@ if (vSheet) {
     setQty(nu.unitId, (cart[nu.unitId] || 0) + line.qty);
     vRender();
   });
-  vScrim.addEventListener('click', vClose);
-  if (vSR() && vMicBtn) {
-    vMicBtn.hidden = false;
-    vMicBtn.addEventListener('click', vOpen);
-  }
+  byId('vcDone').addEventListener('click', vClose);
+  byId('vcCancel').addEventListener('click', vCancelAll);
+  vMicBtn.addEventListener('click', function(){
+    if (!_vActive) vOpen();
+    else if (_vListening || _vWant) vStop();
+    else vStart();
+  });
+  if (vSR()) vMicBtn.hidden = false;
 }
 
 // ── Stiker animasi (Lottie). JSON per slot tersemat di <script type=
