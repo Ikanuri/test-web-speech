@@ -4745,10 +4745,8 @@ var VG_FRAG = [
 '  gl_FragColor = vec4(outc * a, a);',
 '}'].join('\n');
 function vgDark(){
-  var t = document.documentElement.getAttribute('data-theme');
-  if (t === 'dark') return true;
-  if (t === 'light') return false;
-  try { return window.matchMedia('(prefers-color-scheme: dark)').matches; } catch (e) { return false; }
+  // Default selalu terang; gelap hanya lewat data-theme (tidak ikut OS).
+  return document.documentElement.getAttribute('data-theme') === 'dark';
 }
 var VG = {ok: null, gl: null, u: {}, raf: 0, t0: 0, level: 0, inten: 0.35, halo: 36, cw: 0, ch: 0, dpr: 1, ps: [], emit: 0, lastT: -1, gcv: null, pcv: null};
 function vgInit(){
